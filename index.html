@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R2APvVeQ8T+Hq0x+3tiwCwZnrQulb/oBES2Kt6ZjOXw='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+woRt4D0kmPxZEZNtnYoQofrh4fPO2yyY0nVBYEoXzw='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Purrfect Quote v1.7</title>
+<title>Purrfect Quote v1.8</title>
 <meta name="apple-mobile-web-app-title" content="Purrfect Quote">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#DDE7D3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#3D4C38" media="(prefers-color-scheme: dark)">
 <style>
-:root{--fond:#FAF8EF;--encre:#33291F;--doux:#6B5F50;--sauge:#4C6847;--surS:#FBFAF2;--clair:#DDE7D3;--trait:#DDD8C8;--traitS:#A9BBA0;--roux:#97430F;--miel:#F6DFAF;--ruban:#C6D8B9;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--fond:#1E251D;--encre:#F2EDDF;--doux:#BDB9A8;--sauge:#A8C49B;--surS:#1B2419;--clair:#3D4C38;--trait:#424C3E;--traitS:#61755A;--roux:#F3B57F;--miel:#5C4520;--ruban:#4F6648}}
+:root{--fond:#FAF8EF;--encre:#33291F;--doux:#6B5F50;--sauge:#4C6847;--surS:#FBFAF2;--clair:#DDE7D3;--trait:#DDD8C8;--traitS:#A9BBA0;--roux:#97430F;--miel:#F6DFAF;--ruban:#C6D8B9;--rouxV:#7F340A;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--fond:#1E251D;--encre:#F2EDDF;--doux:#BDB9A8;--sauge:#A8C49B;--surS:#1B2419;--clair:#3D4C38;--trait:#424C3E;--traitS:#61755A;--roux:#F3B57F;--miel:#5C4520;--ruban:#4F6648;--rouxV:#FFDDB8}}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 html{background:var(--clair);-webkit-text-size-adjust:100%}
 body{color:var(--encre);font:16px/1.4 "Avenir Next",-apple-system,system-ui,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -41,7 +41,7 @@ header button{color:var(--sauge);font-weight:600;font-size:15px}
 #jours button{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-width:0}#jours b{font-weight:500;font-size:17px;padding:2px 0}
 #jours i,.leg i{font-style:normal;font-size:13px;font-weight:500;color:var(--roux);min-height:15px}
 #jours button{position:relative;z-index:0}#jours .hs:not(.sel),#jours .hs.sel i:not(:empty){background:var(--miel)}#jours .hsg{border-top-left-radius:14px;border-bottom-left-radius:14px}#jours .hsd{border-top-right-radius:14px;border-bottom-right-radius:14px}
-#jours .sel:before{content:"";position:absolute;inset:0 -.5px 0 0;z-index:-1;background:var(--ruban)}#jours .sel b{font-weight:700}#jours .sel i{font-size:14px;font-weight:700}#jours .hs.sel i:not(:empty){border-radius:9px;padding:0 7px;margin-top:1px}
+#jours .sel:before{content:"";position:absolute;inset:0 -.5px 0 0;z-index:-1;background:var(--ruban)}#jours .sel b{font-weight:700}#jours .sel i{color:var(--rouxV);font-size:14px;font-weight:700}#jours .hs.sel i:not(:empty){border-radius:9px;padding:0 7px;margin-top:1px}
 #jours .droite+.hs:not(.sel){border-top-left-radius:14px;border-bottom-left-radius:14px}#jours .hs:not(.sel):has(+.gauche){border-top-right-radius:14px;border-bottom-right-radius:14px}
 #jours .gauche:before{border-top-left-radius:26px;border-bottom-left-radius:26px}#jours .droite:before{right:0;border-top-right-radius:26px;border-bottom-right-radius:26px}
 #jours .bout b{background:var(--sauge);color:var(--surS);border-radius:13px;min-width:32px}
@@ -354,7 +354,7 @@ function toucherJour(j) {
 }
 function agir(b) {
   const { a, j } = b.dataset, i = +b.dataset.i, n = +b.dataset.n; let voir = null;
-  erreur = '';
+  erreur = ''; saisieEnCours = true;
   if (a === 'detail') { const d = etat.periodes[i].debut; ouverts.has(d) ? ouverts.delete(d) : ouverts.add(d); return; }
   if (a === 'jour') { const p = toucherJour(j); if (p) voir = () => montrer($('per' + etat.periodes.indexOf(p)), 'center'); }
   else if (a === 'avant' || a === 'apres') { const [an, m] = etat.mois.split('-').map(Number), t = an * 12 + m - 1 + (a === 'avant' ? -1 : 1); etat.mois = `${String(Math.floor(t / 12)).padStart(4, '0')}-${deux(t % 12 + 1)}`; }
@@ -381,9 +381,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
    Rien n'est envoyé ; sans réseau, l'application continue. */
 const VERSION = versionDansPage(`<title>${document.title}</title>`), DELAI_VERIF_MAJ = 6e5, DELAI_RECHARGE = 36e5;
 const MODE_EMPLOI = aInstaller(navigator.userAgent, navigator.platform, navigator.maxTouchPoints, navigator.standalone === true || matchMedia('(display-mode: standalone)').matches);
-let majVerifieeLe = 0, cacheeLe = 0;
-/* Pas de rechargement pendant une saisie inachevée, ni si le devis n'a pas pu être enregistré. */
-const occupe = () => !!resteAFaire() || $('confirmer').open || (!brouillonGarde && etat.periodes.length > 0);
+let majVerifieeLe = 0, cacheeLe = 0, saisieEnCours = false;
+/* Pas de rechargement pendant une saisie inachevée, ni si le devis n'a pas pu être enregistré. Un devis inachevé retrouvé
+   à l'ouverture, ou après une longue absence, n'est pas une saisie en cours : il est enregistré, la mise à jour peut passer. */
+const occupe = () => (saisieEnCours && !!resteAFaire()) || $('confirmer').open || (!brouillonGarde && (etat.periodes.length > 0 || !!etat.debut));
 const noterDefilement = () => { try { sessionStorage.setItem(CLE_DEFIL, String(scrollY)); } catch (e) { /* sans gravité */ } };
 async function verifierMaj() {
   if (MODE_EMPLOI) return; /* sinon l'icône garderait une adresse en ?maj= */
@@ -397,6 +398,7 @@ async function verifierMaj() {
 }
 function auRetour() {
   const absence = cacheeLe ? Date.now() - cacheeLe : 0; cacheeLe = 0;
+  if (absence >= DELAI_RECHARGE) saisieEnCours = false;
   if (absence >= DELAI_RECHARGE && !occupe()) { noterDefilement(); location.reload(); return; }
   verifierMaj();
 }
